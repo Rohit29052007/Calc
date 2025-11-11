@@ -38,4 +38,7 @@ elif x=="5":
 
 elif x=="6":
     print("Floor Division")
-    print(a//b,"is your result")
+    print(a//b,"is your resut")
+
+else:
+    print("Enter Valid Choice!")
