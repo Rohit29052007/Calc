@@ -1,44 +1,75 @@
-print("-----------Calculator---------")
-print("1.Addition")
-print("2.Subtraction")
-print("3.Multiplication")
-print("4.Division")
-print("5.Exponent")
-print("6.Floor Division")
+def calculator():
+    print("----------- Calculator -----------")
+    print("1. Addition")
+    print("2. Subtraction")
+    print("3. Multiplication")
+    print("4. Division")
+    print("5. Exponent")
+    print("6. Floor Division")
 
-x=int(input("Enter Your Choice:"))
+    # Take operation choice
+    try:
+        choice = int(input("Enter Your Choice (1-6): "))
+    except ValueError:
+        print("Invalid input! Please enter a number.")
+        return
 
-a=int(input("Enter First Digit:"))
-b=int(input("Enter Second Digit"))
+    # Take numbers
+    try:
+        a = float(input("Enter First Number: "))
+        b = float(input("Enter Second Number: "))
+    except ValueError:
+        print("Please enter valid numeric values!")
+        return
 
-if x=="1":
-    print("Addition")
-    print(a+b,"is your result")
+    print("----------------------------------")
 
-elif x=="2":
-    print("Subtraction")
-    print(a-b,"is your result")
+    # Perform selected operation
+    if choice == 1:
+        print("Addition Result:", a + b)
 
-elif x=="3":
-    print("Multiplication")
-    print(a*b,"is your result")
+    elif choice == 2:
+        print("Subtraction Result:", a - b)
 
-elif x=="4":
-    print("Division")
-    print(a/b,"is your result")
+    elif choice == 3:
+        print("Multiplication Result:", a * b)
 
-elif x=="5":
-    print("Exponent")
-    f=input("Enter a^b or b^a:")
-    if f=="a^b":
-        print(a^b,"is your result")
-        
+    elif choice == 4:
+        if b == 0:
+            print("Division by zero is not allowed.")
+        else:
+            print("Division Result:", a / b)
+
+    elif choice == 5:
+        print("Exponent")
+        exp_choice = input("Enter 'a^b' or 'b^a': ").strip()
+
+        if exp_choice == "a^b":
+            print("Result:", a ** b)
+        elif exp_choice == "b^a":
+            print("Result:", b ** a)
+        else:
+            print("Invalid format! Please enter 'a^b' or 'b^a'.")
+
+    elif choice == 6:
+        if b == 0:
+            print("Floor division by zero is not allowed.")
+        else:
+            print("Floor Division Result:", a // b)
+
     else:
-        print(b^a,"is your result")
+        print("Invalid choice! Please pick a number between 1 and 6.")
 
-elif x=="6":
-    print("Floor Division")
-    print(a//b,"is your resut")
 
-else:
-    print("Enter Valid Choice!")
+def main():
+    while True:
+        calculator()
+        again = input("Do you want to perform another calculation? (yes/no): ").lower()
+
+        if again not in ("yes", "y"):
+            print("Thank you for using the calculator!")
+            break
+
+
+if __name__ == "__main__":
+    main()
